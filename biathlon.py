@@ -2,20 +2,25 @@ import datetime as dt
 
 import icalendar as ical
 
-from util import (logger, DURATIONS, translate_place,
-                  competition_type_from_race_id, get_season_id)
+from util import (
+    logger,
+    DURATIONS,
+    translate_place,
+    competition_type_from_race_id,
+    get_season_id,
+)
 from api import fetch_events, fetch_competitions, WC_LEVEL
 from startlists import update_startlists
 
 
 class Broadcast:
     def __init__(
-            self,
-            race_id: str,
-            place: str,
-            start_time: dt.datetime,
-            end_time: dt.datetime | None = None,
-            olympics: bool = False,
+        self,
+        race_id: str,
+        place: str,
+        start_time: dt.datetime,
+        end_time: dt.datetime | None = None,
+        olympics: bool = False,
     ):
         self.start_time = start_time
         self.place_en = place
@@ -40,7 +45,7 @@ class Broadcast:
         event.add("dtend", ical.vDatetime(self.end_time))
 
         if self.olympics:
-            event.add("summary", f'OS: {self.competition_type}')
+            event.add("summary", f"OS: {self.competition_type}")
         else:
             event.add("summary", self.competition_type)
         event.add("description", self.place_sv)
@@ -53,12 +58,18 @@ class Broadcast:
         return res
 
     def __repr__(self):
-        return self.race_id + "-" + self.start_time.strftime("%Y%m%dT%H%M") + "-" + self.place_en.upper()
+        return (
+            self.race_id
+            + "-"
+            + self.start_time.strftime("%Y%m%dT%H%M")
+            + "-"
+            + self.place_en.upper()
+        )
 
 
 def update():
     """Retrieve biathlon events and overwrite the calendar.ics
-       file with icalendar events based on them.
+    file with icalendar events based on them.
     """
     cal = ical.Calendar()
     cal.add("prodid", "sakerattminnas, " + dt.datetime.now().isoformat()[:22])
@@ -67,7 +78,7 @@ def update():
     season_id = get_season_id()
 
     events = fetch_events(season_id, level=WC_LEVEL)
-    
+
     all_competitions = []
 
     for event in events:
@@ -78,13 +89,16 @@ def update():
                     race_id=competition.race_id,
                     place=event.organizer,
                     start_time=competition.start_time,
-                    olympics=event.event_classification_id.endswith('OG'),
+                    olympics=event.event_classification_id.endswith("OG"),
                 )
                 cal.add_component(broadcast.to_ical_event())
             except KeyError as key_error:
                 logger.warning(
-                    "Failed to add event for " + competition.description +
-                    "(ID=" + competition.race_id + f"). {key_error}"
+                    "Failed to add event for "
+                    + competition.description
+                    + "(ID="
+                    + competition.race_id
+                    + f"). {key_error}"
                 )
 
     f = open("calendar.ics", "bw")
@@ -99,7 +113,11 @@ def update():
 if __name__ == "__main__":
     try:
         update()
-        logger.info("{} ran at {}\n".format(__file__.split('\\')[-1],
-                                            dt.datetime.now().isoformat()))
+        logger.info(
+            "{} ran at {}\n".format(
+                __file__.split("\\")[-1],
+                dt.datetime.now().isoformat(timespec="seconds"),
+            )
+        )
     except Exception as e:
         logger.error(e)
