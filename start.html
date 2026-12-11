@@ -76,7 +76,6 @@
                 return createStartlistTableRelay(table, data);
             } else {
                 for (place in data) {
-                    // if (place == 'RaceId') {continue;}
                     tr = document.createElement('tr');
 
                     tdPlace = document.createElement('td');
@@ -107,7 +106,6 @@
 
         function createStartlistTableRelay(_table, data) {
             for (place in data) {
-                // if (place == 'RaceId') {continue;}
                 let contentTable = document.createElement('table');
 
                 _button = document.createElement('button');
@@ -134,8 +132,7 @@
 
                 _button.appendChild(_tr);
 
-                for (leg in data[place]) {
-                    if (leg == 'Nat' || leg == 'Flag') {continue;}
+                for (leg in data[place]['Legs']) {
                     let leg_tr = document.createElement('tr');
 
                     leg_tdPlace = document.createElement('td');
@@ -145,8 +142,8 @@
                     leg_tdPlace.innerHTML = leg;
                     leg_tdPlace.className = 'place';
 
-                    leg_tdFName.innerHTML = data[place][leg]['FamilyName'];
-                    leg_tdGName.innerHTML = data[place][leg]['GivenName'];
+                    leg_tdFName.innerHTML = data[place]['Legs'][leg]['FamilyName'];
+                    leg_tdGName.innerHTML = data[place]['Legs'][leg]['GivenName'];
 
                     leg_tr.appendChild(leg_tdPlace);
                     leg_tr.appendChild(leg_tdFName);
