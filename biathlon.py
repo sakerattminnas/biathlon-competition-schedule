@@ -5,7 +5,7 @@ import icalendar as ical
 from util import (logger, DURATIONS, translate_place,
                   competition_type_from_race_id, get_season_id)
 from api import fetch_events, fetch_competitions, WC_LEVEL
-from results import update_startlists
+from startlists import update_startlists
 
 
 class Broadcast:
