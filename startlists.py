@@ -2,15 +2,36 @@ import json
 import api_structures
 from api import fetch_results, fetch_competitions, fetch_events
 from util import is_relay, get_season_id, competition_type_from_race_id, logger, FLAGS
+import datetime as dt
 
 
-def update_results(competitions: list[api_structures.Competition] | None):
+def update_startlists(competitions: list[api_structures.Competition] | None):
+    start_lists = {
+        key: val
+        for key, val in json.loads(open("json/startlists.json", "rt").read()).items()
+        if "IsResult" in val and val["IsResult"]
+    }
+    known_race_results = {r["RaceId"] for r in start_lists.values()}
+    last_known_date: dt.datetime = sorted(
+        [dt.date.fromisoformat(date) for date in [k.split(" ")[0] for k in start_lists]]
+    )[-1]
+
     if competitions is None:
         competitions = []
         for ev in fetch_events(get_season_id(), 1):
-            competitions += fetch_competitions(ev.event_id)
-    start_lists = dict()
-    for competition in competitions:
+            if ev.end_date.date() < last_known_date or ev.start_date.date() > (
+                dt.date.today() + dt.timedelta(days=10)
+            ):
+                # skip events which have published all results
+                # or are scheduled too far in the future
+                continue
+            competitions += [
+                c
+                for c in fetch_competitions(ev.event_id)
+                if c.race_id not in known_race_results
+            ]
+
+    for competition in [c for c in competitions if c.race_id not in known_race_results]:
         result = fetch_results(competition.race_id)
         if not result.is_start_list and not result.is_result:
             continue
@@ -57,6 +78,7 @@ def update_results(competitions: list[api_structures.Competition] | None):
                     "StartList": start_list,
                     "RaceId": result.race_id,
                     "Relay": is_relay(result.race_id),
+                    "IsResult": result.is_result,
                 }
             }
         )
@@ -64,9 +86,13 @@ def update_results(competitions: list[api_structures.Competition] | None):
     open("json/startlists.json", "wt").write(json.dumps(start_lists))
 
 
-
 if __name__ == "__main__":
     try:
-        update_results(None)
+        update_startlists(None)
+        logger.info(
+            "Updated startlists at {}.".format(
+                dt.datetime.now().isoformat(timespec="seconds")
+            )
+        )
     except Exception as e:
         logger.error(e)

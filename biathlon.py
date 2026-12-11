@@ -5,7 +5,7 @@ import icalendar as ical
 from util import (logger, DURATIONS, translate_place,
                   competition_type_from_race_id, get_season_id)
 from api import fetch_events, fetch_competitions, WC_LEVEL
-from results import update_results
+from results import update_startlists
 
 
 class Broadcast:
@@ -91,7 +91,9 @@ def update():
     f.write(cal.to_ical())
     f.close()
 
-    # update_results(all_competitions)
+    # Pass "None" so more filtering is applied within the
+    # function and therefore fewer network calls are made
+    update_startlists(None)
 
 
 if __name__ == "__main__":

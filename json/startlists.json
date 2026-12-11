@@ -984,7 +984,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP01SMIN",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-11-27 15:15; Individuell start (D)": {
     "StartList": {
@@ -1917,7 +1918,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP01SWIN",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-11-28 12:10; Singlemixed stafett": {
     "StartList": {
@@ -2703,7 +2705,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP01MXSR",
-    "Relay": true
+    "Relay": true,
+    "IsResult": true
   },
   "2026-11-28 14:15; Mixed stafett": {
     "StartList": {
@@ -3399,7 +3402,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP01MXRL",
-    "Relay": true
+    "Relay": true,
+    "IsResult": true
   },
   "2026-11-29 12:00; Sprint (H)": {
     "StartList": {
@@ -4386,7 +4390,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP01SMSP",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-11-29 15:15; Sprint (D)": {
     "StartList": {
@@ -5310,7 +5315,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP01SWSP",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-12-04 10:25; Sprint (D)": {
     "StartList": {
@@ -6234,7 +6240,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP02SWSP",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-12-04 13:15; Sprint (H)": {
     "StartList": {
@@ -7230,7 +7237,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP02SMSP",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-12-05 11:15; Jaktstart (D)": {
     "StartList": {
@@ -7776,7 +7784,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP02SWPU",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-12-05 13:30; Jaktstart (H)": {
     "StartList": {
@@ -8322,7 +8331,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP02SMPU",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-12-06 10:30; Stafett (D)": {
     "StartList": {
@@ -8928,7 +8938,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP02SWRL",
-    "Relay": true
+    "Relay": true,
+    "IsResult": true
   },
   "2026-12-06 13:15; Stafett (H)": {
     "StartList": {
@@ -9564,7 +9575,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP02SMRL",
-    "Relay": true
+    "Relay": true,
+    "IsResult": true
   },
   "2026-12-10 13:15; Sprint (D)": {
     "StartList": {
@@ -10488,7 +10500,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP03SWSP",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-12-11 13:15; Sprint (H)": {
     "StartList": {
@@ -11439,7 +11452,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP03SMSP",
-    "Relay": false
+    "Relay": false,
+    "IsResult": true
   },
   "2026-12-12 11:15; Jaktstart (D)": {
     "StartList": {
@@ -11985,7 +11999,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP03SWPU",
-    "Relay": false
+    "Relay": false,
+    "IsResult": false
   },
   "2026-12-12 13:45; Jaktstart (H)": {
     "StartList": {
@@ -12531,7 +12546,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP03SMPU",
-    "Relay": false
+    "Relay": false,
+    "IsResult": false
   },
   "2026-12-13 11:15; Masstart (D)": {
     "StartList": {
@@ -12816,7 +12832,8 @@
       }
     },
     "RaceId": "BT2627SWRLCP03SWMS",
-    "Relay": false
+    "Relay": false,
+    "IsResult": false
   },
   "2026-12-13 13:45; Masstart (H)": {
     "StartList": {
@@ -13101,6 +13118,7 @@
       }
     },
     "RaceId": "BT2627SWRLCP03SMMS",
-    "Relay": false
+    "Relay": false,
+    "IsResult": false
   }
 }
