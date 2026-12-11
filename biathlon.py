@@ -1,11 +1,11 @@
 import datetime as dt
 
-import biathlonresults as br
 import icalendar as ical
 
-from api_to_json import update_results
 from util import (logger, DURATIONS, translate_place,
-                  competition_type_from_race_id)
+                  competition_type_from_race_id, get_season_id)
+from api import fetch_events, fetch_competitions, WC_LEVEL
+from results import update_results
 
 
 class Broadcast:
@@ -62,40 +62,36 @@ def update():
     """
     cal = ical.Calendar()
     cal.add("prodid", "sakerattminnas, " + dt.datetime.now().isoformat()[:22])
-    cal.add("version", "0.4")
+    cal.add("version", "0.5")
 
-    date = dt.date.today()
-    if date.month > 7:
-        season = str(date.year)[-2:] + str(date.year + 1)[-2:]
-    else:
-        season = str(date.year - 1)[-2:] + str(date.year)[-2:]
+    season_id = get_season_id()
 
-    events = br.events(season, level=br.consts.LevelType.BMW_IBU_WC)
+    events = fetch_events(season_id, level=WC_LEVEL)
+    
+    all_competitions = []
 
     for event in events:
-        place = event["Organizer"]
-        event_id = event["EventId"]
-        for race in br.competitions(event_id):
-            race_id = race["RaceId"]
+        for competition in fetch_competitions(event.event_id):
+            all_competitions.append(competition)
             try:
                 broadcast = Broadcast(
-                    race_id=race_id,
-                    place=place,
-                    start_time=dt.datetime.fromisoformat(race["StartTime"]),
-                    olympics=event['EventClassificationId'].endswith('OG'),
+                    race_id=competition.race_id,
+                    place=event.organizer,
+                    start_time=competition.start_time,
+                    olympics=event.event_classification_id.endswith('OG'),
                 )
                 cal.add_component(broadcast.to_ical_event())
-            except KeyError as ke:
+            except KeyError as key_error:
                 logger.warning(
-                    "Failed to add event for " + race["Description"] +
-                    "(ID=" + race["RaceId"] + f"). {ke}"
+                    "Failed to add event for " + competition.description +
+                    "(ID=" + competition.race_id + f"). {key_error}"
                 )
 
     f = open("calendar.ics", "bw")
     f.write(cal.to_ical())
     f.close()
 
-    update_results()
+    # update_results(all_competitions)
 
 
 if __name__ == "__main__":
