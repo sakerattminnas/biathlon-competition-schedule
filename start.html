@@ -172,24 +172,19 @@
             for (date in data) {
                 fancyDate = date.replace('; ', ' &#x2013; ');
 
-                let status = data[date]['Status'];
-                console.log(status + ' ' + date);
+                startListAvailable = true;
 
-                if (status != 'NONE') {
-                    startListAvailable = true;
+                button = document.createElement('button');
+                content = document.createElement('div');
 
-                    button = document.createElement('button');
-                    content = document.createElement('div');
-                    
-                    button.className = 'collapsible';
-                    content.className = 'content';
-                    
-                    button.innerHTML = fancyDate;
-                    
-                    content.appendChild(createStartlistTable(data[date]));
-                    main.prepend(content);
-                    main.prepend(button);
-                }
+                button.className = 'collapsible';
+                content.className = 'content';
+
+                button.innerHTML = fancyDate;
+
+                content.appendChild(createStartlistTable(data[date]));
+                main.prepend(content);
+                main.prepend(button);
             }
 
             header = document.createElement('h1');
@@ -199,7 +194,7 @@
             if (startListAvailable) {
                 var coll = document.getElementsByClassName("collapsible");
                 var i;
-                
+
                 for (i = 0; i < coll.length; i++) {
                     coll[i].addEventListener("click", function () {
                         this.classList.toggle("active");
@@ -221,7 +216,7 @@
 </head>
 
 <body>
-<main id="main"></main>
+    <main id="main"></main>
 </body>
 
 </html>
