@@ -49,6 +49,19 @@ def fetch_events(
     season_id: str | None = None,
     level: int | None = None,
 ) -> list[api_structures.Event]:
+    """Fetch events during given season, or if no season is given, the current
+    season. Only event with the given level are fetched, if a level is given.
+    If a level is not given, events of all levels are fetched.
+
+    Args:
+        season_id (str | None, optional): The season ID, e.g. '2627'. Defaults to None.
+        level (int | None, optional): The competition level, e.g. 1 for the
+        IBU World Cup. Defaults to None.
+
+    Returns:
+        list[api_structures.Event]: A list of all events during the given season
+        at the given level.
+    """
     params = dict()
     if level is not None:
         params.update({"Level": level})
@@ -60,6 +73,14 @@ def fetch_events(
 
 
 def fetch_competitions(event_id: str) -> list[api_structures.Competition]:
+    """Fetch all competitions belonging to an event.
+
+    Args:
+        event_id (str): The ID of the event.
+
+    Returns:
+        list[api_structures.Competition]: A list of Competitions in the given event.
+    """
     return [
         api_structures.Competition.from_json(c)
         for c in _fetch_json(f"Competitions?EventId={event_id}")
