@@ -3,24 +3,33 @@ import api_structures
 from api import fetch_results, fetch_competitions, fetch_events
 from util import is_relay, get_season_id, competition_type_from_race_id, logger, FLAGS
 import datetime as dt
+from pathlib import Path
 
 
 def update_startlists(competitions: list[api_structures.Competition] | None):
+    start_list_path = Path("json/startlists.json")
+    if not start_list_path.exists():
+        f = open(start_list_path, "x")
+        f.write("{}")
+        f.close()
+
     start_lists = {
         key: val
-        for key, val in json.loads(open("json/startlists.json", "rt").read()).items()
+        for key, val in json.loads(open(start_list_path, "rt").read()).items()
         if "IsResult" in val and val["IsResult"]
     }
     known_race_results = {r["RaceId"] for r in start_lists.values()}
-    last_known_date: dt.datetime = sorted(
+    _sorted = sorted(
         [dt.date.fromisoformat(date) for date in [k.split(" ")[0] for k in start_lists]]
-    )[-1]
+    )
+    last_known_date: dt.datetime = _sorted[-1] if _sorted else None
 
     if competitions is None:
         competitions = []
         for ev in fetch_events(get_season_id(), 1):
-            if ev.end_date.date() < last_known_date or ev.start_date.date() > (
-                dt.date.today() + dt.timedelta(days=10)
+            if last_known_date is not None and (
+                ev.end_date.date() < last_known_date
+                or ev.start_date.date() > (dt.date.today() + dt.timedelta(days=10))
             ):
                 # skip events which have published all results
                 # or are scheduled too far in the future
@@ -72,9 +81,8 @@ def update_startlists(competitions: list[api_structures.Competition] | None):
 
         start_lists.update(
             {
-                str(competition.start_time).split("+")[0][:-3]
-                + "; "
-                + competition_type_from_race_id(competition.race_id): {
+                str(competition.start_time)[:16]: {
+                    "Details": competition_type_from_race_id(competition.race_id),
                     "StartList": start_list,
                     "RaceId": result.race_id,
                     "Relay": is_relay(result.race_id),
@@ -89,10 +97,10 @@ def update_startlists(competitions: list[api_structures.Competition] | None):
 if __name__ == "__main__":
     try:
         update_startlists(None)
-        logger.info(
+        print(
             "Updated startlists at {}.".format(
                 dt.datetime.now().isoformat(timespec="seconds")
             )
         )
     except Exception as e:
-        logger.error(e)
+        print(e)

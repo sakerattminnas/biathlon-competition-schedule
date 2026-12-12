@@ -167,7 +167,7 @@
 
             let startListAvailable = false;
             for (date in data) {
-                fancyDate = date.replace('; ', ' &#x2013; ');
+                fancyDate = date + ' &#x2013; ' + data[date]['Details'];
 
                 startListAvailable = true;
 
