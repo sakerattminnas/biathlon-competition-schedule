@@ -1,13 +1,21 @@
 import json
 import api_structures
 from api import fetch_results, fetch_competitions, fetch_events
-from util import is_relay, get_season_id, competition_type_from_race_id, logger, FLAGS
+from util import (
+    is_relay,
+    is_pursuit,
+    get_season_id,
+    competition_type_from_race_id,
+    logger,
+    FLAGS,
+)
 import datetime as dt
 from pathlib import Path
 
 
 def update_startlists(competitions: list[api_structures.Competition] | None):
-    start_list_path = Path("json/startlists.json")
+    season_id = get_season_id()
+    start_list_path = Path(f"json/startlists_{season_id}.json")
     if not start_list_path.exists():
         f = open(start_list_path, "x")
         f.write("{}")
@@ -26,7 +34,7 @@ def update_startlists(competitions: list[api_structures.Competition] | None):
 
     if competitions is None:
         competitions = []
-        for ev in fetch_events(get_season_id(), 1):
+        for ev in fetch_events(season_id, 1):
             if last_known_date is not None and (
                 ev.end_date.date() < last_known_date
                 or ev.start_date.date() > (dt.date.today() + dt.timedelta(days=10))
@@ -78,6 +86,14 @@ def update_startlists(competitions: list[api_structures.Competition] | None):
                     "FamilyName": res.family_name,
                     "GivenName": res.given_name,
                 }
+                if is_pursuit(competition.race_id):
+                    start_list[res.bib].update({
+                        "StartTime": res.start_info,
+                        "StartDistance": res.pursuit_start_distance,
+                        "StartLane": res.start_lane,
+                        "StartOrder": res.start_order,
+                        "StartRow": res.start_row,
+                    })
 
         start_lists.update(
             {

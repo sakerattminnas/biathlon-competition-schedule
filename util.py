@@ -52,6 +52,18 @@ def is_relay(race_id: str) -> bool:
     )
 
 
+def is_pursuit(race_id: str) -> bool:
+    """Return if a race is womens' or mens' pursuit.
+
+    :param race_id: The race ID.
+    :return: True if the race is a pursuit, else False.
+    """
+    return competition_type_from_race_id(race_id) in (
+        CompetitionType.PURSUIT_WOMEN,
+        CompetitionType.PURSUIT_MEN,
+    )
+
+
 def translate_place(place: str) -> str:
     """Return Swedish translation of place name
     if known, else given place name.
